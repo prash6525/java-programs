@@ -1,0 +1,2 @@
+first file programfirst file programno file created added to existing first .txt filethis is bufferd reader checking for adding new line
+ java is hard in beginging

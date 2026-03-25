@@ -1,0 +1,460 @@
+Nested classes in java
+
+in java ,a class can be defined in another classs
+these classes are called nested classes
+
+2 kind of classes
+1. non-static nested classes(inner classes)
+2. static nested classes
+
+why nested class be
+. logically grouping
+. increase encapsulation
+.more readable and maintainable code
+
+types of nested classes
+static nested classes
+ non-local named only
+inner classes
+ Local
+  Anonymous or named
+ Non-local
+  Named only
+  
+  
+  
+  class A
+  {
+    class B{
+    }
+  }
+  
+  A a=new A();//object of class A
+  A.B b=a.new B();// object of inner classB
+  
+  **local class**
+  public class Outer{
+  private int data=100;
+   public void disp()
+   {
+    public class Inner{
+    void msg(){
+    syso(data)
+    }
+    Inner i=new Inner();
+    i.msg();
+    }
+    Outer o=new Outer(); 
+    o.disp();
+   }
+   
+   
+  *** Anonymous innner class***
+  process of defination and instantiation into single step
+  
+  SuperType s= new<SuperType>()
+  {
+    //class defination
+  };
+  
+  Anonymous inner class are used in
+  1.abstract class
+  2.interface
+  
+  *****Packages***
+  grouping things - groups related types
+  how to import a package from another package
+  import is a keyword
+  1. implicit import
+  2.explicit import
+  3.using fully qualified name
+  
+  benifits
+  1.access protection
+  2.naming collision resolution
+  
+ **custom pacckage**
+ .all members should be public
+ .unspecified/default-package scope(acessed only in package)
+ .protected-package scope + child classes
+  
+  
+  ****Exception handling*****
+  kinds of errors
+  .compile time error
+  .run time error
+  graceful shutdown(exit from the program smoothly)
+  
+  checked exception(compiler dectect and check for the error)
+  unchecked exception
+  
+  try,catch,throw,throws,finally
+  
+  try{
+  //
+  }
+  
+  catch(Exception e){
+  syso(e)
+  e.printStackTrace();//this methos help us to know in which method error has ocured
+  syso(e.getMessage());//give discription of error
+  }
+  
+  finally{
+  //always gets executed 
+  //add mesg or  imp code
+  
+  }
+  
+  possible scenarios:
+  try-catch
+  try-catch-finally
+  try-finally
+  
+ ***user defined /Custom exception***
+ .create own exception class by extending Exception class
+ .extend Runtimeexception -to create unchecked exception
+ 
+ HOW?
+ class MyException extends Exception
+ {
+  MyExceptio(String errDesc)
+   {
+     (errDesc);
+   }
+ }
+ -------------------------------------------------------------------------
+ ****i/o stream****
+ stream contains flow of information
+ 2types
+ 1.text(charcter stream)
+ 2.byte(binary stream)
+ 
+ avaliable in java.io
+ 
+4 base-classes in i/o
+1.reader:text-input
+2.Writer:text-output
+3.InputStream:byte-input
+4.OutputStream:byte-output
+
+---------------------------------------------------
+file handling(text/byte stream)
+
+text streams classes for file handling:
+fileWriter
+filereader
+
+Processing Buffers:
+BufferedWriter - wrap filewriter(bulk char write)
+BufferedReader - wrap filereader(bulk char reader)
+
+Serialization
+
+----------------------------------------------------
+String in java
+String is a sequence of characters -16 bit
+String is represented in " "(double quotes)
+
+Creating String object
+1 using string literals-"0123"
+ string s1="java"; (object)
+2 using new keyword-new string()
+ String S2 =new String ("java");
+ 
+string are immutable
+String is a final class
+
+mutable classes
+1 StringBuffer-  thread safe
+2 StringBuilder - not thread safe
+ 
+ 
+ *******************multithreading*************
+ 
+ Multi processing 
+  process have its own adress in memory
+  heavy weight
+  
+ multi threading
+  threads have same adress in memory
+  light weight
+
+thread life cycle
+
+
+Creating  a thread in java
+1 by extending thread class thread class
+2 implementing the runnable interface
+ 
+ 
+ class A extends Thread{
+ 
+ main(){
+ A t1 =new A(); 
+ }
+ 
+ }
+ 
+ 
+class A implements Runnable{
+public void run(){
+}
+
+
+main(){
+Runnable a1 =new A();
+Thread t1=new Thread(a1)
+
+}
+}
+
+sleep(ms)
+sleep(ms,ns)
+used to sleep a theread for some specific time
+
+join()
+join(ms)
+join(ms,ns)
+make other to wait till join thread finshes its job
+a way of priortising the job/task
+
+currentthread()
+useful method - gives currtently 
+
+
+
+
+
+
+
+
+
+
+
+************Collection frame work*********************
+
+java.util.*;
+
+ 
+ 
+ key interface of collection framework
+  3.Set(Interface)
+   set is a colllection cannont contaion duplicate elemets
+   there is no insertion order(no indexing)
+   
+  three general purpose set implementation
+  hash set,tree set, linkedhash set 
+  
+  HASH SET
+   stores it element in a hash table
+   doesnot not guarentee order
+   
+  TREE SET
+  Provide natural sorting order
+  
+  LINKEDHASH SET
+  
+  have insertion order
+  
+  
+  Map
+  map is akey value pair
+  map cannot contain duplicate key
+  keys cannot be duplicate values can be duplicate
+  
+ 
+ ********Generics*********
+ 
+ creating generics class
+ 
+ class Mygen<T>{
+  
+ }
+ 
+ 
+ 
+ 
+    
+*******jdbc connection**********
+1.registering drivers
+ Class.forNmae("com.mysql.cj.jdbc.Drivers");
+2.connection
+Connection cn=DriverManger.getConnection("jdbc:mysql://localhost:3306/dbname","username","pswd");
+3.Create Statement
+ Statement s=cn.cn.createStatement()
+4.execute Query
+ String q=" query";
+ResultSet r=s.executeQuery(q)
+5 close connection
+  cn.close()
+ 
+ 
+ 
+ 
+ 
+ 
+ ************* Rest Controller ***********
+ @RestController
+ public class MyRestController{
+ @GetMapping("/")
+ 
+ 
+ customapplication propertires
+ 
+ 1.define custom application propertes
+  coach.name=Mickey
+  team.name=mouse
+ 
+ @RestCONTROLLER
+ public class new{
+ @Value("${coach.name}")
+ private String CoachName;
+ 
+ 
+ 
+ 
+ 
+ 
+ lombok Annotations
+ 
+ lombok is a bean management system(bean is a pojo(plain old java object)
+ 
+ Lombok Annotations
+
+There are a number of annotations available through Lombok
+
+@Getter and @Setter are amazingly useful!
+
+@ToString if you like that sort of thing!
+
+➤ @EqualsAndHashCode to save a TON of time
+
+➤ @NoArgsConstructor to create a constructor with no params
+
+➤ @AllArgsConstructor to create a constructor with all params
+
+@RequiredArgsConstructor to create a constructor with just params we need  
+ 
+ 
+
+ And one annotation to rule them all!
+
+@Data to shortcut an @ToString, an @EqualsAndHashCode, @RequiredArgsConstructor, an @Getter, and an @Setter, all in one shot!
+
+For most things we will be using
+
+@Data,
+
+@NoArgsConstructor, and
+
+@AllArgsConstructor in some combination
+ 
+ 
+ *********Hibernate/jpa(java persistance api)********************
+ Entity class -java class that is mapped to database table
+  -must be annotated with @Entity
+  -must have a public or protected no-arugument constructor
+   the class can have other constructors
+ 
+ STEP 1: Map class to database table
+ --------
+@Entity
+
+@Table(name="student")
+
+public class Student {
+
+}
+
+STEP 2: Map fields to database columns
+------
+@Entity
+
+@Table(name="student") public class Student {
+
+}
+
+@ld
+
+@Column(name="id")
+
+private int id;
+
+@Column(name="first_name")
+
+private String firstName;
+
+
+*****DAO(Data Access  Object)******
+Methods
+1.save(...)
+2.findById(...)
+3.findAll()
+4.findByLastName(.
+5.update(...)
+6.delete(...)
+7.deleteAll()
+
+ DAO needs  jpa entity manager
+ jpa entity is the main component for saving/retriving entities
+ 
+ JPA Entity Manager
+
+Our JPA Entity Manager needs a Data Source
+The Data Source defines database connection info
+JPA Entity Manager and Data Source are automatically created by Spring Boot
+Based on the file application.properties (JDBC URL, user id, password, etc ...)
+We can autowire/inject the JPA Entity Manager into our Student DAO
+
+studentdao
+   |
+   |
+   v
+ Enitty manager
+   |
+   |
+   V
+ Datasource
+   |
+   |
+   V
+ Database
+ 
+ Student DAO- How to?
+
+Step 1: Define DAO interface
+
+Step 2: Define DAO implementation
+import com.testcode.cruddemo.entity.Student;
+
+import jakarta.persistence. EntityManager;
+
+import org.springframework.beans.factory.annotation.Autowired;
+
+public class StudentDAOImpl implements StudentDAO
+
+private EntityManager entityManager;
+
+Inject the B
+
+@Autowired
+
+public StudentDAOImpl (EntityManager theEntityManager) ( entityManager = theEntityManager:
+
+Override
+
+public void save (Student thestudent) ( entityManager.persist(theStudent);
+
+
+Inject the entity manager
+
+Spring @Transactional
+
+Spring provides an @Transactional annotation
+
+Automagically begin and end a transaction for your JPA code No need for us to explicitly do this in our code
+
+This Spring magic happens behind the scenes
+ 
+ 
